@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy first Monthsary my kalaylay ❤️</title>
+    <style>
+        /* Base Setup to handle full screen correctly */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            /* Black and Pink Gradient Background */
+            background: linear-gradient(135deg, #121212 0%, #2b1018 50%, #ff4d6d 100%);
+            text-align: center;
+        }
+
+        /* Slide Layout */
+        .slide {
+            display: none; 
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-sizing: border-box;
+            padding-top: 100px;
+        }
+
+        /* Shows only the currently active slide */
+        .slide.active {
+            display: block; 
+        }
+
+        h1 {
+            color: #ff4d6d; /* Bright Pink for Dark Theme */
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        p {
+            font-size: 18px;
+            color: #e0e0e0; /* Light gray text for readability on dark BG */
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+        }
+
+        /* Buttons Styling */
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        .btn-yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .btn-no {
+            background: #444; /* Darker gray to match the black theme */
+            color: #bbb;
+            transition: all 0.1s ease;
+        }
+
+        /* Floating Stickers Setup */
+        .sticker {
+            position: absolute;
+            bottom: -60px;
+            user-select: none;
+            pointer-events: none;
+            animation: flyUp 6s linear forwards;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide active" id="slide1">
+        <h1>Happy first Monthsary my kalaylay ❤️</h1>
+        <p>
+            You love me and treat me like I'm worth everything.<br>
+            Will you give me a chance to keep you in my arms for the rest of my life?
+        </p>
+        <button class="btn-yes" onclick="nextSlide(2)">Yes ❤️</button>
+        <button class="btn-no" onmouseover="moveNoButton(this)">No 💔</button>
+    </div>
+
+    <div class="slide" id="slide2">
+        <h1>Question (1) 💖</h1>
+        <p>Would you still love me when i turn into a rock?</p>
+        <button class="btn-yes" onclick="nextSlide(3)">Yes, always! 🥰</button>
+        <button class="btn-no" onmouseover="moveNoButton(this)">No 💔</button>
+    </div>
+
+    <div class="slide" id="slide3">
+        <h1>Question (2) 👩‍❤️‍👨</h1>
+        <p>Are you ready to hold hands like this for many years to come?</p>
+        <button class="btn-yes" onclick="nextSlide(4)">Of course! 💝</button>
+        <button class="btn-no" onmouseover="moveNoButton(this)">No 💔</button>
+    </div>
+
+    <div class="slide" id="slide4">
+        <h1>Question (3) 🥰</h1>
+        <p>Will you love me even more than before?</p>
+        <button class="btn-yes" onclick="nextSlide(5)">YES! More & More ❤️</button>
+        <button class="btn-no" onmouseover="moveNoButton(this)">No 💔</button>
+    </div>
+
+    <div class="slide" id="slide5">
+        <h1>My Kalaylay... ❤️</h1>
+        <p style="font-weight: bold; color: #ff4d6d; font-size: 22px;">
+            Yay! ❤️ Thank you. I love you so damn much.<br>
+            You have no idea how much I love you.<br>
+            I want you to know that I love you more than you can imagine!
+        </p>
+        <p style="margin-top: 30px; font-weight: bold; color: #ff4d6d;">Forever yours. ✨</p>
+    </div>
+
+    <script>
+        // Logic to switch between slides cleanly
+        function nextSlide(slideNumber) {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.getElementById('slide' + slideNumber).classList.add('active');
+        }
+
+        // Logic to make the "No" button move across full screen
+        function moveNoButton(button) {
+            const x = Math.random() * (window.innerWidth - button.offsetWidth);
+            const y = Math.random() * (window.innerHeight - button.offsetHeight);
+            
+            button.style.position = 'fixed'; 
+            button.style.left = x + 'px';
+            button.style.top = y + 'px';
+        }
+
+        // Background floating stickers logic
+        const stickers = ['❤️', '💖', '💝', '💕', '🌸'];
+
+        function createSticker() {
+            const sticker = document.createElement('div');
+            sticker.classList.add('sticker');
+            sticker.innerText = stickers[Math.floor(Math.random() * stickers.length)];
+            
+            let randomLeft = Math.random() * 95;
+            sticker.style.left = randomLeft + "vw";
+            
+            let randomSize = Math.floor(Math.random() * 20) + 25;
+            sticker.style.fontSize = randomSize + "px";
+            
+            let randomDuration = (Math.random() * 3) + 4;
+            sticker.style.animationDuration = randomDuration + "s";
+            
+            document.body.appendChild(sticker);
+            
+            setTimeout(() => {
+                sticker.remove();
+            }, randomDuration * 1000);
+        }
+
+        setInterval(createSticker, 400);
+    </script>
+</body>
+</html>
